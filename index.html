@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Сюрприз</title>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0f0f13;
+      color: #fff;
+      font-family: system-ui, -apple-system, sans-serif;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    #startBtn {
+      background: #ff4d6d;
+      color: #fff;
+      border: none;
+      padding: 18px 34px;
+      border-radius: 50px;
+      font-size: 20px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(255, 77, 109, 0.45);
+      transition: transform 0.2s;
+    }
+    #startBtn:hover { transform: scale(1.05); }
+    video {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: contain;
+      background: #000;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+
+  <button id="startBtn">Открыть сюрприз 🎉</button>
+  <video id="myVideo" src="video.mp4" playsinline controls></video>
+
+  <script>
+    const btn = document.getElementById('startBtn');
+    const video = document.getElementById('myVideo');
+
+    btn.addEventListener('click', () => {
+      // 1. Запускаем конфетти
+      confetti({ particleCount: 150, spread: 90, origin: { y: 0.6 } });
+      setTimeout(() => {
+        confetti({ particleCount: 80, angle: 60, spread: 60, origin: { x: 0 } });
+        confetti({ particleCount: 80, angle: 120, spread: 60, origin: { x: 1 } });
+      }, 300);
+
+      // 2. Через секунду открываем видео на весь экран со звуком
+      setTimeout(async () => {
+        btn.style.display = 'none';
+        video.style.display = 'block';
+        video.muted = false;
+        await video.play().catch(() => {});
+
+        if (video.requestFullscreen) {
+          video.requestFullscreen().catch(() => {});
+        } else if (video.webkitEnterFullscreen) {
+          video.webkitEnterFullscreen(); // для iPhone
+        }
+      }, 1100);
+    });
+  </script>
+</body>
+</html>
